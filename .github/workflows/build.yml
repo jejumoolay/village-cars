@@ -45,7 +45,12 @@ jobs:
           [ -z "$KEY_ALIAS" ] && unset KEY_ALIAS
           [ -z "$KEY_PASSWORD" ] && unset KEY_PASSWORD
           chmod +x gradlew
-          ./gradlew assembleRelease -PupdateRepo=${{ github.repository }} --no-daemon
+          # 부품 서버가 잠깐 거절(429)할 때가 있어 최대 3번까지 다시 시도합니다.
+          for i in 1 2 3; do
+            ./gradlew assembleRelease -PupdateRepo=${{ github.repository }} --no-daemon && break
+            [ "$i" = 3 ] && exit 1
+            echo "다시 시도합니다 ($i)…"; sleep $((i * 30))
+          done
           cp app/build/outputs/apk/release/app-release.apk village-cars.apk
 
       - name: Releases에 새 버전 올리기
