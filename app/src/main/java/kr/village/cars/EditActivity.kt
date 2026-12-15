@@ -47,6 +47,7 @@ class EditActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit)
+        fitSystemBars()
 
         val id = intent.getStringExtra("id")
         editing = id?.let { i -> CarStore.load(this).firstOrNull { it.id == i } }

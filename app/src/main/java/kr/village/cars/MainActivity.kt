@@ -15,6 +15,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        fitSystemBars()
         updater = Updater(this)
 
         findViewById<MaterialButton>(R.id.btnScan).setOnClickListener {
@@ -23,6 +24,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnAdd).setOnClickListener {
             startActivity(Intent(this, EditActivity::class.java))
         }
+        findViewById<MaterialButton>(R.id.btnUpdate).setOnClickListener { updater.check(manual = true) }
         findViewById<TextView>(R.id.txtVersion).apply {
             text = "버전 ${BuildConfig.VERSION_NAME}  ·  업데이트 확인"
             setOnClickListener { updater.check(manual = true) }
