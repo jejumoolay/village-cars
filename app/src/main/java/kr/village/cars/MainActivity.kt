@@ -56,8 +56,9 @@ class MainActivity : AppCompatActivity() {
             val v = inf.inflate(R.layout.item_car, list, false)
             v.findViewById<TextView>(R.id.name).text = car.name
             v.findViewById<TextView>(R.id.plate).text = car.plate
-            v.findViewById<TextView>(R.id.desc).text = car.desc
-            CarStore.loadPhoto(this, car.id)?.let { v.findViewById<ImageView>(R.id.img).setImageBitmap(it) }
+            v.findViewById<TextView>(R.id.desc).text = listOf(car.desc,
+                if (car.photos.size > 1) "사진 ${car.photos.size}장" else "").filter { it.isNotBlank() }.joinToString(" · ")
+            CarStore.cover(this, car)?.let { v.findViewById<ImageView>(R.id.img).setImageBitmap(it) }
             v.setOnClickListener {
                 startActivity(Intent(this, EditActivity::class.java).putExtra("id", car.id))
             }

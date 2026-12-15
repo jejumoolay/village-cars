@@ -43,6 +43,8 @@ class ScanActivity : AppCompatActivity() {
     private var lastSpokenKey = ""
     private var lastSpokenAt = 0L
     private var unknownPlate = ""
+    private var shownCar: Car? = null
+    private var photoIdx = 0
 
     private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) startCamera() else {
@@ -63,6 +65,13 @@ class ScanActivity : AppCompatActivity() {
             }
         }
         findViewById<MaterialButton>(R.id.btnClose).setOnClickListener { finish() }
+        // 결과 사진을 누르면 앞·뒤·옆 사진을 차례로 보여 줍니다.
+        findViewById<ImageView>(R.id.resImg).setOnClickListener {
+            val c = shownCar ?: return@setOnClickListener
+            if (c.photos.size < 2) return@setOnClickListener
+            photoIdx = (photoIdx + 1) % c.photos.size
+            CarStore.loadPhoto(this, c.photos[photoIdx].file)?.let { findViewById<ImageView>(R.id.resImg).setImageBitmap(it) }
+        }
         findViewById<MaterialButton>(R.id.btnRegister).setOnClickListener {
             startActivity(Intent(this, EditActivity::class.java).putExtra("plate", pretty(unknownPlate)))
         }
@@ -145,7 +154,8 @@ class ScanActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.panel).setBackgroundColor(
             ContextCompat.getColor(this, if (unknown) R.color.sub else R.color.green))
         val iv = findViewById<ImageView>(R.id.resImg)
-        val bmp = car?.let { CarStore.loadPhoto(this, it.id) }
+        shownCar = car; photoIdx = 0
+        val bmp = car?.let { CarStore.cover(this, it) }
         if (bmp != null) { iv.setImageBitmap(bmp); iv.visibility = View.VISIBLE } else iv.visibility = View.GONE
         findViewById<View>(R.id.btnRegister).visibility = if (unknown) View.VISIBLE else View.GONE
     }

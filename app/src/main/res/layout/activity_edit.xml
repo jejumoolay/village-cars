@@ -7,9 +7,19 @@
             android:layout_height="wrap_content" android:text="차량 등록"
             android:textSize="28sp" android:textStyle="bold" />
 
-        <ImageView android:id="@+id/photo" android:layout_width="match_parent"
-            android:layout_height="200dp" android:layout_marginTop="16dp"
-            android:scaleType="centerCrop" android:background="@color/line" />
+        <TextView android:id="@+id/photoHint" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="사진 (앞·뒤·옆 여러 장 넣을 수 있어요)" android:textSize="16sp"
+            android:textStyle="bold" />
+        <HorizontalScrollView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:scrollbars="none">
+            <LinearLayout android:id="@+id/photoStrip" android:layout_width="wrap_content"
+                android:layout_height="150dp" android:orientation="horizontal" />
+        </HorizontalScrollView>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="사진을 누르면 앞·뒤·옆 표시, 대표 사진, 삭제를 할 수 있어요"
+            android:textColor="@color/sub" android:textSize="14sp" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:layout_marginTop="8dp">
             <com.google.android.material.button.MaterialButton android:id="@+id/btnShoot"
