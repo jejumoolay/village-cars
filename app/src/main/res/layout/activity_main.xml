@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@color/orange"
+        android:paddingHorizontal="20dp" android:paddingTop="20dp" android:paddingBottom="22dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="이 차 누구 차야?" android:textColor="#FFFFFF"
+            android:textSize="32sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="카메라로 차를 비추면 바로 알려 드려요"
+            android:textColor="#FFFFFF" android:textSize="16sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScan" style="@style/BigButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:minHeight="80dp"
+            android:backgroundTint="#FFFFFF" android:textColor="@color/orange"
+            android:textSize="24sp" android:text="📷  카메라 켜기" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="20dp" android:paddingTop="18dp" android:paddingBottom="8dp">
+        <TextView android:id="@+id/txtCount" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="마을 차량 0대"
+            android:textSize="22sp" android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdd" style="@style/BigButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="52dp" android:textSize="17sp" android:text="+ 차량 등록" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:id="@+id/list" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingHorizontal="16dp" android:paddingBottom="16dp" />
+    </ScrollView>
+
+    <TextView android:id="@+id/txtVersion" android:layout_width="match_parent"
+        android:layout_height="48dp" android:gravity="center"
+        android:textColor="@color/sub" android:textSize="14sp"
+        android:background="?attr/selectableItemBackground" />
+</LinearLayout>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/title" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="차량 등록"
+            android:textSize="28sp" android:textStyle="bold" />
+
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent"
+            android:layout_height="200dp" android:layout_marginTop="16dp"
+            android:scaleType="centerCrop" android:background="@color/line" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnShoot"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:minHeight="56dp" android:textSize="17sp" android:text="사진 찍기" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnGallery"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:minHeight="56dp" android:textSize="17sp" android:text="앨범에서" />
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:hint="차 주인 이름 (예: 대형이)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/name"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="19sp" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="번호판 (예: 12가 3456)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/plate"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="19sp" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="차종 (예: 봉고 트럭)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/model"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="19sp" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="색상 (예: 흰색)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/color"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="19sp" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="메모 (예: 윗마을)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/note"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="19sp" android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
+            style="@style/BigButton" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="저장" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDelete"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:minHeight="56dp" android:textSize="17sp"
+            android:textColor="#C0392B" android:text="이 차량 삭제" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

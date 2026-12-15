@@ -1,0 +1,10 @@
+<resources>
+    <color name="orange">#E2581F</color>
+    <color name="orange_dark">#B8431A</color>
+    <color name="green">#2F5D3A</color>
+    <color name="ink">#1F1A14</color>
+    <color name="sub">#6B5F50</color>
+    <color name="bg">#FFFAF0</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#EADFCB</color>
+</resources>

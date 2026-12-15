@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="10dp" android:orientation="horizontal"
+    android:gravity="center_vertical" android:padding="10dp"
+    android:background="@drawable/card" android:foreground="?attr/selectableItemBackground">
+    <ImageView android:id="@+id/img" android:layout_width="96dp" android:layout_height="72dp"
+        android:scaleType="centerCrop" android:background="@color/line" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:layout_marginStart="14dp">
+        <TextView android:id="@+id/name" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="21sp" android:textStyle="bold" />
+        <TextView android:id="@+id/plate" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp"
+            android:background="@drawable/plate" android:paddingHorizontal="8dp"
+            android:paddingVertical="1dp" android:textSize="17sp" android:textStyle="bold" />
+        <TextView android:id="@+id/desc" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp"
+            android:textColor="@color/sub" android:textSize="15sp" />
+    </LinearLayout>
+</LinearLayout>
